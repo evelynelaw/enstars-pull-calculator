@@ -148,7 +148,12 @@ const setupTable = (dias, tickets) => {
         eventDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1", "pt-2", "pb-2");
         
         if (ongoingEvent) {
-            eventDiv.appendChild(document.createTextNode(ongoingEvent.title));
+            link = document.createElement("a");
+            link.classList.add("text-sky-400", "visited:text-purple-400", "visited:underline");
+            link.href = ongoingEvent.link;
+            link.appendChild(document.createTextNode(ongoingEvent.title));
+
+            eventDiv.appendChild(link);
         }
         else {
             eventDiv.appendChild(document.createTextNode("None"));
@@ -188,7 +193,8 @@ async function loadEventDatabase() {
     // TODO! Change this from mock data to actual data
     // const response = await fetch("./data.json");
     // console.log(response);
-    eventDatabase = { "data": [ { "title": "新星团★闪耀的BIGBANG！", "start_date": "2026-12-23", "end_date": "2026-12-30" }, { "title": "春雷＊讴歌的暴风雨", "start_date": "2022-08-06", "end_date": "2022-08-14" } ] };
+
+    eventDatabase = { "data": [ { "title": "新星团★闪耀的BIGBANG！", "start_date": "2026-12-23", "end_date": "2026-12-30", "link": "https://ensemblestars.huijiwiki.com/wiki/%E6%96%B0%E6%98%9F%E5%9B%A2%E2%98%85%E9%97%AA%E8%80%80%E7%9A%84BIGBANG%EF%BC%81" }, { "title": "春雷＊讴歌的暴风雨", "start_date": "2022-08-06", "end_date": "2022-08-14", "link": "https://ensemblestars.huijiwiki.com/wiki/%E6%98%A5%E9%9B%B7%EF%BC%8A%E8%AE%B4%E6%AD%8C%E7%9A%84%E6%9A%B4%E9%A3%8E%E9%9B%A8" } ] };
 
     // Replace Date strings with actual Date objects
     eventDatabase = {
