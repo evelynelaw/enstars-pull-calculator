@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+    <script src="script.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
@@ -19,7 +21,7 @@
         <h1 class="text-3xl">Enstars Pull Calculator</h1>
     </div>
 
-    <div class="table w-full mt-6">
+    <div id="table" class="table w-full mt-6">
         <div class="table-header-group">
             <div class="table-row">
                 <div class="table-cell text-center text-white border-white border-b-2 w-30 pb-2"> Event </div>
@@ -28,7 +30,7 @@
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Diamonds </div>
             </div>
         </div>
-        <div class="table-row-group">
+        <div id="table-rows" class="table-row-group">
             <div class="table-row">
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1 pt-2 pb-2"> None </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 23 Dec 2026 </div>
