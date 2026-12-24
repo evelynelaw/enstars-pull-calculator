@@ -23,7 +23,14 @@
     </div>
 
     <div class="flex flex-row w-full p-2 justify-center items-center">
-        <input id="diasInput" class="text border-b-2 border-gray-300 text-gray-300 mx-2 w-64" placeholder="Enter current diamonds here..."/>
+        <div class="flex flex-row border-b-2 border-gray-300 mx-2 items-center justify-center">
+            <img class="h-8 w-8 mx-1" src="./diamond.webp">
+            <input id="diasInput" class="text text-gray-300 w-64" placeholder="Enter current diamonds here..."/>
+        </div>
+        <div class="flex flex-row border-b-2 border-gray-300 mx-2 items-center justify-center">
+            <img class="h-8 w-8 mx-1" src="./dia_scout_ticket.webp">
+            <input id="ticketsInput" class="text text-gray-300 w-64" placeholder="Enter current tickets here..."/>
+        </div>
         <button class="border-2 border-gray-300 text-gray-300 rounded-md bg-transparent p-1" onclick="calculateOnClick()">Calculate</button> 
     </div>
 
@@ -34,6 +41,7 @@
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Date </div>
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Pulls </div>
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Diamonds </div>
+                <div class="table-cell text-center text-white border-white border-b-2 w-30"> Tickets </div>
             </div>
         </div>
         <div id="table-rows" class="table-row-group">
@@ -42,6 +50,7 @@
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 23 Dec 2026 </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 228 </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 80 000 </div>
+                <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 0 </div>
             </div>
         </div>
     </div>

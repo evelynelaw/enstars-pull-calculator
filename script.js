@@ -95,13 +95,38 @@ const getNextDias = (dias, date) => {
     return { nextDias, diaSources };
 }
 
-const calculateOnClick = () => {
-    const diasInput = document.getElementById("diasInput");
-    const dias = parseInt(diasInput.value, 10);
-    setupTable(dias);
+const getNextTickets = (tickets, date) => {
+    let nextTickets = tickets;
+    let ticketSources = []
+
+    // Society Tasks
+    if (date.getDay() == 0) { // Sunday
+        ticketSources.push(["Society Tasks", 1]);
+    }
+
+    // Society Shop
+    if (date.getDay() == 1) { // Monday
+        ticketSources.push(["Society Shop", 1]);
+    }
+
+    ticketSources.forEach((el, index) => {
+        nextTickets += el[1];
+    });
+
+    return { nextTickets, ticketSources };
 }
 
-const setupTable = (dias) => {
+const calculateOnClick = () => {
+    const diasInput = document.getElementById("diasInput");
+    const dias = isNaN(parseInt(diasInput.value, 10)) ? 0 : parseInt(diasInput.value, 10);
+
+    const ticketsInput = document.getElementById("ticketsInput");
+    const tickets = isNaN(parseInt(ticketsInput.value, 10)) ? 0 : parseInt(ticketsInput.value, 10);
+
+    setupTable(dias, tickets);
+}
+
+const setupTable = (dias, tickets) => {
     const tableRows = document.getElementById("table-rows");
 
     // Remove all existing rows
@@ -111,6 +136,7 @@ const setupTable = (dias) => {
 
     let currentDate = new Date();
     let currentDias = dias;
+    let currentTickets = tickets;
     console.log(getOngoingEvent(currentDate));
     // TODO: Configurable parameter for how many dates?
     for (let i = 0; i < 100; i++) {
@@ -134,21 +160,27 @@ const setupTable = (dias) => {
 
         const pullsDiv = document.createElement("div");
         pullsDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
-        pullsDiv.appendChild(document.createTextNode(Math.floor(currentDias / 350)));
+        pullsDiv.appendChild(document.createTextNode(Math.floor(currentDias / 350) + currentTickets));
 
         const diasDiv = document.createElement("div");
         diasDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
         diasDiv.appendChild(document.createTextNode(currentDias));
 
+        const ticketsDiv = document.createElement("div");
+        ticketsDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
+        ticketsDiv.appendChild(document.createTextNode(currentTickets));
+
         newRow.appendChild(eventDiv);
         newRow.appendChild(dateDiv);
         newRow.appendChild(pullsDiv);
         newRow.appendChild(diasDiv);
+        newRow.appendChild(ticketsDiv);
         
         tableRows.appendChild(newRow);
 
         currentDate = getNextDate(currentDate);
         currentDias = getNextDias(currentDias, currentDate).nextDias;
+        currentTickets = getNextTickets(currentTickets, currentDate).nextTickets;
     }
 }
 
@@ -180,6 +212,6 @@ async function loadEventDatabase() {
 
 window.onload = async function() {
     await loadEventDatabase();
-    setupTable(0);
+    setupTable(0, 0);
     console.log(eventDatabase);
 }
