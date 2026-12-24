@@ -1,3 +1,17 @@
+let eventDatabase = {};
+
+const getOngoingEvent = (date) => {
+    const ongoingEvents = eventDatabase["data"].filter((el) => {
+        return el.start_date <= date && date <= el.end_date
+    });
+
+    if (ongoingEvents.length >= 1) {
+        return ongoingEvents[0];
+    }
+
+    return null;
+}
+
 const formatDate = (date) => {
     const monthToString = (month) => {
         switch(month) {
@@ -27,6 +41,14 @@ const getNextDate = (date) => {
     return new Date(date.valueOf() + (24 * 60 * 60 * 1000));
 }
 
+const isSameDate = (date1, date2) => {
+    return (
+        date1.getFullYear() === date2.getFullYear() &&
+        date1.getMonth() === date2.getMonth() &&
+        date1.getDate() === date2.getDate()
+    );
+}
+
 const getNextDias = (dias, date) => {
     let nextDias = dias;
     let diaSources = []
@@ -45,7 +67,7 @@ const getNextDias = (dias, date) => {
         diaSources.push(["Weekly Share", 100]);
     }
 
-    // Weekly share
+    // Society Tasks
     if (date.getDay() == 0) { // Sunday
         diaSources.push(["Society Tasks", 200]);
     }
@@ -55,7 +77,16 @@ const getNextDias = (dias, date) => {
         diaSources.push(["Shared Lives", 60]);
     }
 
-    // TODO: EVENT DIAS
+    // Event Shop
+    const ongoingEvent = getOngoingEvent(date);
+    if (ongoingEvent && isSameDate(ongoingEvent.start_date, date)) {
+        diaSources.push(["Event Shop", 900]);
+    }
+
+    // Megaphoto Shop
+    if (date.getDate() == 1) {
+        diaSources.push(["Megaphoto Shop", 1400]);
+    }
 
     diaSources.forEach((el, index) => {
         nextDias += el[1];
@@ -80,14 +111,22 @@ const setupTable = (dias) => {
 
     let currentDate = new Date();
     let currentDias = dias;
+    console.log(getOngoingEvent(currentDate));
     // TODO: Configurable parameter for how many dates?
     for (let i = 0; i < 100; i++) {
         const newRow = document.createElement("div");
         newRow.classList.add("table-row");
 
+        const ongoingEvent = getOngoingEvent(currentDate);
         const eventDiv = document.createElement("div");
         eventDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1", "pt-2", "pb-2");
-        eventDiv.appendChild(document.createTextNode("None"));
+        
+        if (ongoingEvent) {
+            eventDiv.appendChild(document.createTextNode(ongoingEvent.title));
+        }
+        else {
+            eventDiv.appendChild(document.createTextNode("None"));
+        }
 
         const dateDiv = document.createElement("div");
         dateDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
@@ -113,6 +152,34 @@ const setupTable = (dias) => {
     }
 }
 
-window.onload = function() {
+async function loadEventDatabase() {
+    // TODO! Change this from mock data to actual data
+    // const response = await fetch("./data.json");
+    // console.log(response);
+    eventDatabase = { "data": [ { "title": "新星团★闪耀的BIGBANG！", "start_date": "2026-12-23", "end_date": "2026-12-30" }, { "title": "春雷＊讴歌的暴风雨", "start_date": "2022-08-06", "end_date": "2022-08-14" } ] };
+
+    // Replace Date strings with actual Date objects
+    eventDatabase = {
+        "data": eventDatabase["data"].map((el, index) => {
+            return {
+                ...el, 
+                "start_date": new Date(
+                    parseInt(el["start_date"].slice(0, 4), 10), 
+                    parseInt(el["start_date"].slice(5, 7), 10) - 1, 
+                    parseInt(el["start_date"].slice(8, 10), 10)
+                ),
+                "end_date": new Date(
+                    parseInt(el["end_date"].slice(0, 4), 10), 
+                    parseInt(el["end_date"].slice(5, 7), 10) - 1, 
+                    parseInt(el["end_date"].slice(8, 10), 10)
+                )
+            }
+        })
+    };
+}
+
+window.onload = async function() {
+    await loadEventDatabase();
     setupTable(0);
+    console.log(eventDatabase);
 }
