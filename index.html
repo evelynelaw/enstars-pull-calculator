@@ -17,8 +17,14 @@
     </style>
   </head>
   <body class="bg-gray-600 w-full h-full">
-    <div class="w-full flex flex-row items-center justify-center text-white mt-4">
+    <div class="w-full flex flex-row items-end justify-center text-white mt-4">
         <h1 class="text-3xl">Enstars Pull Calculator</h1>
+        <p class="mx-2">By Evel<span class="text-xs text-gray-300">yne</span></p>
+    </div>
+
+    <div class="flex flex-row w-full p-2 justify-center items-center">
+        <input id="diasInput" class="text border-b-2 border-gray-300 text-gray-300 mx-2 w-64" placeholder="Enter current diamonds here..."/>
+        <button class="border-2 border-gray-300 text-gray-300 rounded-md bg-transparent p-1" onclick="calculateOnClick()">Calculate</button> 
     </div>
 
     <div id="table" class="table w-full mt-6">
