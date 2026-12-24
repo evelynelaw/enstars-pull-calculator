@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@5.0.0/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@5.0.0/dist/flowbite.min.js"></script>
 
     <script src="script.js"></script>
 
@@ -42,6 +44,7 @@
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Pulls </div>
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Diamonds </div>
                 <div class="table-cell text-center text-white border-white border-b-2 w-30"> Tickets </div>
+
             </div>
         </div>
         <div id="table-rows" class="table-row-group">
@@ -49,10 +52,13 @@
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1 pt-2 pb-2"> None </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 23 Dec 2026 </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 228 </div>
-                <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 80 000 </div>
+                <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1" data-tooltip-target="dia_tooltip" data-tooltip-placement="bottom"> 80 000 </div>
                 <div class="table-cell text-center text-gray-300 border-gray-300 border-b-1"> 0 </div>
             </div>
         </div>
+    </div>
+    <div id="tooltips-div">
+        <div id="dia_tooltip" role="tooltip" class="absolute z-50 invisible text-sm shadow-xs opacity-0 rounded-lg bg-gray-300 p-3">TEST</div>
     </div>
   </body>
 </html>

@@ -95,6 +95,13 @@ const getNextDias = (dias, date) => {
     return { nextDias, diaSources };
 }
 
+const formatDiaSources = (diaSources) => {
+    return diaSources.reduce(
+        (acc, current) => `${acc}\n${current[0]}: ${current[1]}`,
+        ""
+    ).slice(1);
+}
+
 const getNextTickets = (tickets, date) => {
     let nextTickets = tickets;
     let ticketSources = []
@@ -136,8 +143,11 @@ const setupTable = (dias, tickets) => {
 
     let currentDate = new Date();
     let currentDias = dias;
+    let currentDiaSources = [];
     let currentTickets = tickets;
-    console.log(getOngoingEvent(currentDate));
+
+    const tooltipsDiv = document.getElementById("tooltips-div");
+
     // TODO: Configurable parameter for how many dates?
     for (let i = 0; i < 100; i++) {
         const newRow = document.createElement("div");
@@ -169,6 +179,28 @@ const setupTable = (dias, tickets) => {
 
         const diasDiv = document.createElement("div");
         diasDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
+   
+        // Add the tooltip
+        const newTooltip = document.createElement("div");
+        newTooltip.id = `dia_tooltip_${i}`;
+        newTooltip.setAttribute("role", "tooltip");
+        newTooltip.classList.add("absolute", "z-50", "invisible", "text-sm", "shadow-xs", "opacity-0", "rounded-lg", "bg-gray-300", "p-3", "whitespace-pre-line");
+        newTooltip.appendChild(document.createTextNode(formatDiaSources(currentDiaSources)));
+        tooltipsDiv.appendChild(newTooltip);
+
+        const tooltipOptions = {
+            placement: 'bottom',
+            triggerType: 'hover',
+        };
+
+        const instanceOptions = {
+          id: `dia_tooltip_${i}`,
+          override: true
+        };
+        
+        const tooltip = new Tooltip(newTooltip, diasDiv, tooltipOptions, instanceOptions);
+
+//        diasDiv.setAttribute("data-tooltip-target", `dia_tooltip_${i}`);
         diasDiv.appendChild(document.createTextNode(currentDias));
 
         const ticketsDiv = document.createElement("div");
@@ -184,7 +216,11 @@ const setupTable = (dias, tickets) => {
         tableRows.appendChild(newRow);
 
         currentDate = getNextDate(currentDate);
-        currentDias = getNextDias(currentDias, currentDate).nextDias;
+
+        const nextDias = getNextDias(currentDias, currentDate);
+        currentDias = nextDias.nextDias;
+        currentDiaSources = nextDias.diaSources;
+
         currentTickets = getNextTickets(currentTickets, currentDate).nextTickets;
     }
 }
@@ -218,6 +254,6 @@ async function loadEventDatabase() {
 
 window.onload = async function() {
     await loadEventDatabase();
-    setupTable(0, 0);
+    // setupTable(0, 0);
     console.log(eventDatabase);
 }
