@@ -95,11 +95,16 @@ const getNextDias = (dias, date) => {
     return { nextDias, diaSources };
 }
 
+// Also works for tickets!
 const formatDiaSources = (diaSources) => {
     return diaSources.reduce(
         (acc, current) => `${acc}\n${current[0]}: ${current[1]}`,
         ""
     ).slice(1);
+}
+
+const formatPulls = (dias, tickets) => {
+    return `Diamond Pulls: ${Math.floor(dias / 350)}\nTicket Pulls: ${tickets}`
 }
 
 const getNextTickets = (tickets, date) => {
@@ -133,6 +138,28 @@ const calculateOnClick = () => {
     setupTable(dias, tickets);
 }
 
+const addTooltip = (tooltipId, tooltipText, tooltipReceiver) => {
+    const tooltipsDiv = document.getElementById("tooltips-div");
+
+    const newTooltip = document.createElement("div");
+    newTooltip.classList.add("absolute", "z-50", "invisible", "text-sm", "shadow-xs", "opacity-0", "rounded-lg", "bg-gray-300", "p-3", "whitespace-pre-line");
+    // newTooltip.appendChild(document.createTextNode(formatDiaSources(currentDiaSources)));
+    newTooltip.appendChild(document.createTextNode(tooltipText));
+    tooltipsDiv.appendChild(newTooltip);
+
+    const tooltipOptions = {
+        placement: 'bottom',
+        triggerType: 'hover',
+    };
+
+    const instanceOptions = {
+        id: tooltipId,
+        override: true
+    };
+    
+    return new Tooltip(newTooltip, tooltipReceiver, tooltipOptions, instanceOptions);
+}
+
 const setupTable = (dias, tickets) => {
     const tableRows = document.getElementById("table-rows");
 
@@ -146,10 +173,16 @@ const setupTable = (dias, tickets) => {
     let currentDiaSources = [];
     let currentTickets = tickets;
 
-    const tooltipsDiv = document.getElementById("tooltips-div");
-
     // TODO: Configurable parameter for how many dates?
     for (let i = 0; i < 100; i++) {
+        const nextDias = getNextDias(currentDias, currentDate);
+        currentDias = nextDias.nextDias;
+        currentDiaSources = nextDias.diaSources;
+
+        const nextTickets = getNextTickets(currentTickets, currentDate);
+        currentTickets = nextTickets.nextTickets;
+        currentTicketSources = nextTickets.ticketSources;
+
         const newRow = document.createElement("div");
         newRow.classList.add("table-row");
 
@@ -175,37 +208,19 @@ const setupTable = (dias, tickets) => {
 
         const pullsDiv = document.createElement("div");
         pullsDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
-        pullsDiv.appendChild(document.createTextNode(Math.floor(currentDias / 350) + currentTickets));
+        const currentPulls = Math.floor(currentDias / 350) + currentTickets
+        pullsDiv.appendChild(document.createTextNode(currentPulls));
+        addTooltip(`pulls_tooltip_${i}`, formatPulls(currentDias, currentTickets), pullsDiv);
 
         const diasDiv = document.createElement("div");
         diasDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
-   
-        // Add the tooltip
-        const newTooltip = document.createElement("div");
-        newTooltip.id = `dia_tooltip_${i}`;
-        newTooltip.setAttribute("role", "tooltip");
-        newTooltip.classList.add("absolute", "z-50", "invisible", "text-sm", "shadow-xs", "opacity-0", "rounded-lg", "bg-gray-300", "p-3", "whitespace-pre-line");
-        newTooltip.appendChild(document.createTextNode(formatDiaSources(currentDiaSources)));
-        tooltipsDiv.appendChild(newTooltip);
-
-        const tooltipOptions = {
-            placement: 'bottom',
-            triggerType: 'hover',
-        };
-
-        const instanceOptions = {
-          id: `dia_tooltip_${i}`,
-          override: true
-        };
-        
-        const tooltip = new Tooltip(newTooltip, diasDiv, tooltipOptions, instanceOptions);
-
-//        diasDiv.setAttribute("data-tooltip-target", `dia_tooltip_${i}`);
         diasDiv.appendChild(document.createTextNode(currentDias));
+        addTooltip(`dia_tooltip_${i}`, formatDiaSources(currentDiaSources), diasDiv);
 
         const ticketsDiv = document.createElement("div");
         ticketsDiv.classList.add("table-cell", "text-center", "text-gray-300", "border-gray-300", "border-b-1");
         ticketsDiv.appendChild(document.createTextNode(currentTickets));
+        addTooltip(`ticket_tooltip_${i}`, formatDiaSources(currentTicketSources), ticketsDiv);
 
         newRow.appendChild(eventDiv);
         newRow.appendChild(dateDiv);
@@ -217,11 +232,6 @@ const setupTable = (dias, tickets) => {
 
         currentDate = getNextDate(currentDate);
 
-        const nextDias = getNextDias(currentDias, currentDate);
-        currentDias = nextDias.nextDias;
-        currentDiaSources = nextDias.diaSources;
-
-        currentTickets = getNextTickets(currentTickets, currentDate).nextTickets;
     }
 }
 
